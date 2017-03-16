@@ -1,4 +1,5 @@
-# Windows
+Windows
+=======
 
 Installed 
 DonJayamanne/pythonVSCode 
@@ -48,3 +49,30 @@ For a system with ArcGIS Pro installed I just put this in the path:
 C:\Program Files\ArcGIS\Pro\bin\Python
 C:\Program Files\ArcGIS\Pro\bin\Python\Scripts
 Now there may be an issue with Conda environments
+
+Python in Visual Studio Code (Ubuntu)
+=====================================
+Created Wednesday 08 March 2017
+
+I installed the Python extension by Don Jayamanne.  Recommended by an Esri employee at Esri Dev Summit 2017.
+<https://github.com/DonJayamanne/pythonVSCode/wiki>
+
+Needed to install pylint and pylint3 and dependencies.
+
+Getting this:
+----------Generating Tags----------
+ctags --options=/home/michael/.vscode/extensions/donjayamanne.python-0.5.9/resources/ctagOptions --languages=Python --exclude=**/site-packages/** -o /home/michael/src/python/try-python/.vscode/tags .
+ctags: unrecognized option '--options=/home/michael/.vscode/extensions/donjayamanne.python-0.5.9/resources/ctagOptions'
+Try `ctags --help' for a complete list of options.
+
+installed exuberant-ctags and that error went away.
+
+command: Python: Select Workspace Interpreter.
+(I selected python3.5)
+
+This created a .vscode settings.json
+{
+"python.pythonPath": "/usr/bin/python3.5"
+}
+
+<http://www.diveintopython3.net/your-first-python-program.html>
