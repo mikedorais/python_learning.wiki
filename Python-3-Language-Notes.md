@@ -8,6 +8,9 @@ Introductory Python
 
 [Python for Programmers](https://wiki.python.org/moin/BeginnersGuide/Programmers)
 
+## Notes from Python Fundamentals Pluralsight course
+https://app.pluralsight.com/library/courses/python-fundamentals/
+
 ```python
 import module
 from module import function
