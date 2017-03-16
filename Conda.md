@@ -10,7 +10,7 @@ Then run this:
 $ source start-miniconda
 
 
-[./conda-cheatsheet.pdf](https://conda.io/docs/_downloads/conda-cheatsheet.pdf)
+[Conda Cheat Sheet.pdf](https://conda.io/docs/_downloads/conda-cheatsheet.pdf)
 
 [Conda Documenation](https://conda.io/docs/)
 
