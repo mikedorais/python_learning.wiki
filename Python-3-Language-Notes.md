@@ -35,7 +35,7 @@ None (null) # Never printed in REPL
 a = None
 a is None # => True
 # bool type either True or False
-boo(object) # conver to bool
+boo(object) # convert to bool
 # 0, empty string, empty list, empty tuple, and None are falsey all other truthy
 # bool("False") and bool("True") are both true.
 # Relational operators: == != < > <= >=
@@ -71,5 +71,5 @@ a *= b
 51 % 10 # => 1 modulus
 12 // 7 # => 2 integer division`
 
-response = input() # returns the input from the user via \<stdin\>
+response = input() # returns the input from the user via <stdin>
 ```
