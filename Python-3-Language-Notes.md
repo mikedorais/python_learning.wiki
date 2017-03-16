@@ -1,4 +1,4 @@
-```python3
+```python
 import module
 from module import function
 from module import function as alias
