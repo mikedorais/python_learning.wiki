@@ -16,7 +16,7 @@ Miniconda might be enough, to get conda, but I couldn't find the right version t
 
 So I found this:
 
-https://www.digitalocean.com/community/tutorials/how-to-install-the-anaconda-python-distribution-on-ubuntu-16-04
+<https://www.digitalocean.com/community/tutorials/how-to-install-the-anaconda-python-distribution-on-ubuntu-16-04>
 
 Installing Anaconda
 
@@ -26,15 +26,15 @@ Find the latest version of Anaconda for Python 3 at the Anaconda Downloads page.
 
 Next, change to the /tmp directory on your server. This is a good directory to download ephemeral items, like the Anaconda bash script, which we won't need after running it.
 
-	cd /tmp
+cd /tmp
 
 Use curl to download the link that you copied from the Anaconda website:
 
-	curl -O https://repo.continuum.io/archive/Anaconda3-4.2.0-Linux-x86_64.sh
+curl -O <https://repo.continuum.io/archive/Anaconda3-4.2.0-Linux-x86_64.sh>
 
 We can now verify the data integrity of the installer with cryptographic hash verification through the SHA-256 checksum. We’ll use the sha256sum command along with the filename of the script:
 
-	sha256sum Anaconda3-4.2.0-Linux-x86_64.sh
+sha256sum Anaconda3-4.2.0-Linux-x86_64.sh
 
 You’ll receive output that looks similar to this:
 
@@ -45,7 +45,7 @@ You should check the output against the hashes available at the Anaconda with Py
 
 Now we can run the script:
 
-	bash Anaconda3-4.2.0-Linux-x86_64.sh
+bash Anaconda3-4.2.0-Linux-x86_64.sh
 
 You’ll receive the following output:
 
@@ -96,11 +96,11 @@ A backup will be made to: /home/sammy/.bashrc-anaconda3.bak
 
 In order to activate the installation, you should source the ~/.bashrc file:
 
-	source ~/.bashrc
+source ~/.bashrc
 
 Once you have done that, you can verify your install by making use of the conda command, for example with list:
 
-	conda list
+conda list
 
 You’ll receive output of all the packages you have available through the Anaconda installation:
 
@@ -114,7 +114,7 @@ alabaster                 0.7.9                    py35_0
 
 ##### ===========
 
-Notes from Esri seminar for Python API for ArcGIS
+Notes from Esri seminar for Python API for [ArcGIS](file:///home/michael/Dropbox/Notebooks/Mike%20Dorais%20Personal%20Reference/Software_Development/ArcGIS.txt)
 
 Download Anaconda now.
 
