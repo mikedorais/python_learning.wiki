@@ -56,17 +56,14 @@ break breaks out of innermost loop
 ^C (control-C) gets out of an endless loop
 
 augmented assignment operator
-
-`+=`
-
-`-=`
-
+```pytyhon
++=
+-=
 `*=`
 
-`+ - * /` 
-
-`% modulus`
-
-`// integer division`
++ - * / 
+% # modulus
+// # integer division`
+```
 
 input() returns the input from the user via \<stdin\>
