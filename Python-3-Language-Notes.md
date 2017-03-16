@@ -1,6 +1,13 @@
 Introductory Python
 ===================
 :smiley: 
+
+[Python Official Web Site](https://www.python.org/)
+
+[The Python Tutorial](https://docs.python.org/3/tutorial/)
+
+[Python for Programmers](https://wiki.python.org/moin/BeginnersGuide/Programmers)
+
 ```python
 import module
 from module import function
