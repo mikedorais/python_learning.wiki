@@ -1,26 +1,20 @@
-Content-Type: text/x-zim-wiki
-Wiki-Format: zim 0.4
-Creation-Date: 2017-03-10T18:59:37-08:00
-
-====== Conda ======
+# Conda
 Created Friday 10 March 2017
 
 Note: in my Ubuntu laptop environment conda is not in the path.
 I have a script in my scripts directory that contains this line:
 export PATH="/home/michael/miniconda3/bin:$PATH"
 
-Start a new terminal and change to the [[~/scripts]] directory.
+Start a new terminal and change to the [~/scripts](file:///home/michael/scripts) directory.
 Then run this:
 $ source start-miniconda
 
 
-[[./conda-cheatsheet.pdf]]
+[./conda-cheatsheet.pdf](./Conda_files/conda-cheatsheet.pdf)
 
-[[https://conda.io/docs/|Conda Documenation]]
+[Conda Documenation](https://conda.io/docs/)
 
-
-
-[[https://conda.io/docs/test-drive.html#conda-test-drive-milestones|Conda Test Drive]]
+[Conda Test Drive](https://conda.io/docs/test-drive.html#conda-test-drive-milestones)
 
 Have conda update itself:
 $ conda update conda 
@@ -53,11 +47,11 @@ $ conda create --name snakes python=3
 $ conda create --name bunnies python=3 astroid babel
 
 Anaconda package list
-https://docs.continuum.io/anaconda/pkg-docs
+<https://docs.continuum.io/anaconda/pkg-docs>
 
 Install a package from Anaconda.org (not available to install direcdtly from conda):
-Search here: http://anaconda.org. 
-$ conda install --channel https://conda.anaconda.org/pandas bottleneck
+Search here: <http://anaconda.org>. 
+$ conda install --channel <https://conda.anaconda.org/pandas> bottleneck
 
 Can still use pip to isntall but because it doesn't know about the conda environments, you have to activate the environment in which you want to install it first.
 
