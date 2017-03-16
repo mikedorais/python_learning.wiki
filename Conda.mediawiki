@@ -1,21 +1,24 @@
-Conda
-=====
+Content-Type: text/x-zim-wiki
+Wiki-Format: zim 0.4
+Creation-Date: 2017-03-10T18:59:37-08:00
+
+====== Conda ======
 Created Friday 10 March 2017
 
 Note: in my Ubuntu laptop environment conda is not in the path.
 I have a script in my scripts directory that contains this line:
 export PATH="/home/michael/miniconda3/bin:$PATH"
 
-Start a new terminal and change to the ~/scripts directory.
+Start a new terminal and change to the [[~/scripts]] directory.
 Then run this:
 $ source start-miniconda
 
 
-./conda-cheatsheet.pdf
+[[./conda-cheatsheet.pdf]]
 
-Conda Documenation
+[[https://conda.io/docs/|Conda Documenation]]
 
-Conda Test Drive
+[[https://conda.io/docs/test-drive.html#conda-test-drive-milestones|Conda Test Drive]]
 
 Have conda update itself:
 $ conda update conda 
