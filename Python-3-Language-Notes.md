@@ -83,3 +83,15 @@ a *= b
 
 response = input() # returns the input from the user via <stdin>
 ```
+
+## General Notes
+
+### Code documentation
+
+#### module doc string
+At top of file (below shebang) the doc string starts with 3 double quotes and ends with 3 double quotes and can span multiple lines.
+Can follow Google's example here: <http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html>
+
+
+
+
