@@ -1,69 +1,72 @@
+```python3
 import module
 from module import function
 from module import function as alias
 
 help()
 help(object)
-str(object) converts to string
-len(string) length of string
-specifying other numbers in other bases:
-decimal - no preceding 0
-binary - preface with 0b
-octal - preface with 0o
-hexadecimal - prefice with 0x
-int(object) convert to int
+str(object) # converts to string
+len(string) # length of string
+# specifying other numbers in other bases:
+10.5 # decimal  no preceding 0
+0b0011001 # binary - preface with 0b
+0o0712254 # octal - preface with 0o
+0x7FF # hexadecimal - prefice with 0x
+int(object) # convert to int
 int(object, base) 
 
-python floats
-* IEEE-754 precision (64-bit)
-* 53 bits of binary  precision
-* 15 to 16 bits of decimal precision
-Any literal number containing a decimal or e sufficx
+# python floats
+# * IEEE-754 precision (64-bit)
+# * 53 bits of binary  precision
+# * 15 to 16 bits of decimal precision
+# Any literal number containing a decimal or e suffix
 3.125
 3e8
 1.616ee-35
-float(int or str) convert to float
+float(int or str) # convert to float
 float("nan")
 float("inf")
 float("-inf")
 
-None (null)  Never printed in REPL
+None (null) # Never printed in REPL
 a = None
-a is None  => True
-bool type either True or False
-boo(object) conver to bool
-0, empty string, empty list, empty tuple, and None are falsey all other truthy
-bool("False") and bool("True") are both true.
-Relational operators: == != < > <= >=
+a is None # => True
+# bool type either True or False
+boo(object) # conver to bool
+# 0, empty string, empty list, empty tuple, and None are falsey all other truthy
+# bool("False") and bool("True") are both true.
+# Relational operators: == != < > <= >=
 
 if expr:
-    do indented stuff here
+    # do indented stuff here
 else:
-    do indented stuff here
+    # do indented stuff here
 
 if expr:
-    do indented stuff here
+    # do indented stuff here
 elif expr:
-    do indented stuff here
+    # do indented stuff here
 else:
-    do indented stuff here
+    # do indented stuff here
 
 while expr:
-    do indented stuff here
+    # do indented stuff here
 
-break breaks out of innermost loop
+# break breaks out of innermost loop
 
-^C (control-C) gets out of an endless loop
+# ^C (control-C) gets out of an endless loop
 
-augmented assignment operator
-```pytyhon
-+=
--=
-`*=`
+# augmented assignment operator
+a += b
+a -= b
+a *= b
+# math operators
+2 + 2 # => 4
+3 - 1 # => 2
+5 * 2 # => 10
+8 / 4 # => 2
+51 % 10 # => 1 modulus
+12 // 7 # => 2 integer division`
 
-+ - * / 
-% # modulus
-// # integer division`
+response = input() # returns the input from the user via \<stdin\>
 ```
-
-input() returns the input from the user via \<stdin\>
