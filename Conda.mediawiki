@@ -18,6 +18,8 @@ $ source start-miniconda
 
 [[https://conda.io/docs/|Conda Documenation]]
 
+
+
 [[https://conda.io/docs/test-drive.html#conda-test-drive-milestones|Conda Test Drive]]
 
 Have conda update itself:
