@@ -29,3 +29,63 @@ Since I have put proenvin my path if I want to run from Visual Studio Code all I
 ```
 Then it works fine to do the repl.
 TBD: If I can debug in code.
+
+
+arcpy submodules
+
+Find out the submodules in arcpy by:
+import types
+for key, obj in arcpy.__dict__.items():
+    if type(obj) is types.ModuleType:
+        print(key)
+
+management
+edit
+pdfdocument
+md
+arcobjectconversion
+analysis
+_chart
+_management
+_renderer
+utils
+wmx
+arcpy
+geometries
+imp
+warnings
+sys
+da
+sfa
+cartography
+winreg
+conversion
+os
+mp
+lr
+_na
+stpm
+glob
+geocoding
+_wmx
+_mp
+locref
+_symbology
+arcobjects
+_base
+server
+ga
+_graph
+sa
+reviewer
+geoprocessing
+time
+numpy
+ddd
+toolbox
+ra
+stats
+na
+mixins
+geoanalytics
+_ga
