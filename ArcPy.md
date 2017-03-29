@@ -34,6 +34,7 @@ TBD: If I can debug in code.
 arcpy submodules
 
 Find out the submodules in arcpy by:
+```python
 import types
 for key, obj in arcpy.__dict__.items():
     if type(obj) is types.ModuleType:
@@ -89,3 +90,4 @@ na
 mixins
 geoanalytics
 _ga
+```
