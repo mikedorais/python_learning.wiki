@@ -23,7 +23,7 @@ Start the ArcGIS Pro Python 3 conda environment:
 "%PROGRAMFILES%\ArcGIS\Pro\bin\Python\Scripts\proenv"
 
 Since I have put proenvin my path if I want to run from Visual Studio Code all I do is type:
-```
+```console
 > proenv
 > code .
 ```
