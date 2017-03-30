@@ -120,3 +120,15 @@ Special fields:
 * SHAPE@LENGTH —A double of the feature's length.
 * OID@ —The value of the ObjectID field.
 
+```python
+>>> fieldnames = ['OID@', 'Name', 'SHAPE@', 'SHAPE@XY', 'SHAPE@X', 'SHAPE@Y', 'SHAPE@JSON', 'SHAPE@WKT']
+>>> facility_list = list()
+>>> with arcpy.da.SearchCursor('Closest Facility/Facilities', fieldnames) as cursor:
+...    for row in cursor:
+...        facility_dict = dict()
+...        for fieldIndex in range(0, len(fieldnames)):
+...            facility_dict[fieldnames[fieldIndex]] = row[fieldIndex]
+...        facility_list.append(facility_dict)
+>>> facility_list
+[{'SHAPE@WKT': 'POINT (1915187.1559000015 561219.18890000135)', 'Name': 'Test4', 'SHAPE@': <PointGeometry object at 0x1cd4f148400[0x1cd4e7f8eb8]>, 'OID@': 4, 'SHAPE@JSON': '{"x":1915187.1559000015,"y":561219.18890000135,"spatialReference":{"wkid":26946,"latestWkid":26946}}', 'SHAPE@X': 1915187.1559000015, 'SHAPE@Y': 561219.1889000013, 'SHAPE@XY': (1915187.1559000015, 561219.1889000013)}]
+```
