@@ -139,3 +139,20 @@ Special fields:
   'SHAPE@Y': 561219.1889000013, 
   'SHAPE@XY': (1915187.1559000015, 561219.1889000013)}]
 ```
+
+# [Mapping Module](http://pro.arcgis.com/en/pro-app/arcpy/mapping/introduction-to-arcpy-mp.htm)
+
+## Classes
+
+### [ArcGISProject](https://pro.arcgis.com/en/pro-app/arcpy/mapping/arcgisproject-class.htm)
+```python
+# From Python Window only:
+aprx = arcpy.mp.ArcGISProject("CURRENT")
+for m in aprx.listMaps():
+    print("Map: " + m.name)
+    for lyr in m.listLayers():
+        print("  " + lyr.name)
+print "Layouts:"
+for lyt in aprx.listLayouts():
+    print("  {0} ({1} x {2} {3})".format(lyt.name, lyt.pageHeight, lyt.pageWidth, lyt.pageUnits))
+```
