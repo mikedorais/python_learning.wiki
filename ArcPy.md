@@ -156,3 +156,15 @@ print "Layouts:"
 for lyt in aprx.listLayouts():
     print("  {0} ({1} x {2} {3})".format(lyt.name, lyt.pageHeight, lyt.pageWidth, lyt.pageUnits))
 ```
+
+### [Map](https://pro.arcgis.com/en/pro-app/arcpy/mapping/map-class.htm)
+
+```python
+import arcpy
+aprx = arcpy.mp.ArcGISProject(r"C:\Projects\YosemiteNP\Yosemite.aprx")
+insertLyr = arcpy.mp.LayerFile(r"C:\Projects\YosemiteNP\LayerFiles\Ranger Stations.lyrx")
+m = aprx.listMaps("Yosemite National Park")[0]
+refLyr = m.listLayers("Points of Interest")[0]
+m.insertLayer(refLyr, insertLyr, "BEFORE")
+aprx.saveACopy(r"C:\Projects\YosemiteNP\Yosemite_updated.aprx")
+```
