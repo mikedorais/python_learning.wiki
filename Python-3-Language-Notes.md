@@ -92,6 +92,16 @@ response = input() # returns the input from the user via <stdin>
 At top of file (below shebang) the doc string starts with 3 double quotes and ends with 3 double quotes and can span multiple lines.
 Can follow Google's example here: <http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html>
 
+## datetime
+Issue converting back to datetime from a string that is ISO format like from datetime.isoformat()
+```
+$ pip install python-dateutil
+```
+```python
+> datetimeval = datetime.datetime(2017, 4, 3, 18, 55, 19, 385727)
+> dateutil.parser.parse(datetimeval.isoformat()) # converts to ISO format then back to the same date
+datetime.datetime(2017, 4, 3, 18, 55, 19, 385727)
+```
 
 
 
