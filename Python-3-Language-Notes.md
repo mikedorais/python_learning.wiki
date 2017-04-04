@@ -94,6 +94,7 @@ Can follow Google's example here: <http://sphinxcontrib-napoleon.readthedocs.io/
 
 ## datetime
 Issue converting back to datetime from a string that is ISO format like from datetime.isoformat()
+when using the built-in python conversion functions to convert from string to datetime using formats.
 ```
 $ pip install python-dateutil
 ```
