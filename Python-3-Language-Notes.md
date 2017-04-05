@@ -110,6 +110,7 @@ if __name__ == '__main__':
 
 ```
 $ python3 mypyfile.py
+$ python3 mypyfile.py parameter1
 ```
 
 ```python
