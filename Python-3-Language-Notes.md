@@ -89,11 +89,23 @@ response = input() # returns the input from the user via <stdin>
 
 ```python
 """mypyfile.py"""
+import sys
 
 # Define functions above (e.g. do_stuff())
 
-if __name__ == '__main__':
+def main(arg1): # the main function can be named anything.  Just call it by name below
+    print("Gee! I was passed arg1 of {} but I don't know what to do with it!".format(arg1)
     do_stuff()
+
+if __name__ == '__main__':
+    if len(sys.argv) < 2:
+        # command line parameter not supplied.  print error or use default
+        arg1_to_use = "default argument value"
+    else:
+        # sys.argv[0] is the python script name
+        # sys.argv[1] is the first parameter passed to the script
+        arg1_to_use = sys.argv[1]
+    main(arg1_to_use)
 ```
 
 ```
