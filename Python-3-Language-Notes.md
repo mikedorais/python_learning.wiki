@@ -84,6 +84,24 @@ a *= b
 response = input() # returns the input from the user via <stdin>
 ```
 
+## Modules
+
+
+```python
+"""mypyfile.py"""
+
+# Define functions above (e.g. do_stuff())
+
+if __name__ == '__main__':
+    do_stuff()
+
+```
+$ python3 mypyfile.py
+```
+```python
+>>> import mypyfile
+```
+
 ## General Notes
 
 ### Code documentation
