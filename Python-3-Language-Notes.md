@@ -94,10 +94,12 @@ response = input() # returns the input from the user via <stdin>
 
 if __name__ == '__main__':
     do_stuff()
+```
 
 ```
 $ python3 mypyfile.py
 ```
+
 ```python
 >>> import mypyfile
 ```
