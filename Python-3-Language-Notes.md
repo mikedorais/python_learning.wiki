@@ -116,6 +116,9 @@ $ python3 mypyfile.py parameter1
 ```python
 >>> import mypyfile
 ```
+Note: Advanced command line argument parsing:
+standard library argparse
+docopt
 
 ## General Notes
 
