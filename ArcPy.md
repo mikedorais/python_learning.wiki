@@ -113,7 +113,7 @@ The field names can be determined on the same object used for the in_table param
 
 ```python
 for field in arcpy.ListFields("{table view name}"):
-    #    print(field.name)
+    print(field.name)
 ```
 ```python
 with arcpy.da.SearchCursor(in_table=layerTableOrView, field_names=['SHAPE@', 'fieldName']) as cursor:
