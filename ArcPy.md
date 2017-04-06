@@ -98,6 +98,16 @@ arcpy.da
 ## SearchCursor
 SearchCursor(in_table, field_names, {where_clause}, {spatial_reference}, {explode_to_points}, {sql_clause})
 
+Note: SearchCursor on a TableView run form the ArcGIS Pro GUI will only include the selected rows.
+      There does not appear to be a way to force it to get all rows whether they are selected or not
+      and preserve the selection unless the selection is saved, cleared, and restored.  
+      At least to clear the selection this can be 
+```python
+arcpy.SelectLayerByAttribute_management(record_set, "CLEAR_SELECTION")
+```
+But there is a a gotcha. If record_set was defined as a Record Set parameter to a script tool and retrieved using arcpy.GetParameter(), it will still be a TableView, not a RecordSet.  That is also a problem if it is retrieved as a table from Map.listTables().  To be sure it is a RecordSet just convert it to one using arcpy.RecordSet(record_set).  When converted this way, all records, even unselected ones are part of the RecordSet.  This prevents the need to clear the selection first to get all records.  There may be some overhead to this though, so it probably shouldn't be done for large tables.
+
+
 ```python
 with arcpy.da.SearchCursor(in_table=layerTableOrView, field_names=['SHAPE@', 'fieldName']) as cursor:
     for row in cursor:
