@@ -185,3 +185,91 @@ refLyr = m.listLayers("Points of Interest")[0]
 m.insertLayer(refLyr, insertLyr, "BEFORE")
 aprx.saveACopy(r"C:\Projects\YosemiteNP\Yosemite_updated.aprx")
 ```
+
+# Network Analyst Module
+
+Saving some notes I had put in comments in code before that test/learning file gets deleted:
+```python
+import subprocess
+import arcpy
+
+def main():
+    closet_facility_layer = arcpy.GetParameterAsText(0)
+    # feature_dataset_output = arcpy.GetParameterAsText(1)
+
+    # closet_facility_layer is the name of the closest facility network analysis layer
+    # get its description to get access to its properties
+    # https://pro.arcgis.com/en/pro-app/arcpy/functions/network-analyst-layer-properties.htm
+    closest_facility_layer_desc = arcpy.Describe(closet_facility_layer)
+
+    if closest_facility_layer_desc.dataType != 'NALayer':
+        print("Error") #TODO: better error message reporting
+        arcpy.SetParameter(1, "closest_facility_layer_desc.dataType != 'NALayer'")
+        return
+
+    if closest_facility_layer_desc.solverName != 'Closest Facility Solver':
+        print("Error") #TODO: better error message reporting
+        arcpy.SetParameter(1, "closest_facility_layer_desc.solverName != 'Closest Facility Solver'")
+        return
+
+    # Every Describe object may have any of these properties, if relevant (https://pro.arcgis.com/en/pro-app/arcpy/functions/describe-object-properties.htm)
+    # name, baseName, catalogPath, path, file, extension, dataElementType, dataType, children (Describe Object), childrenExpanded (Boolean), fullPropsRetrieved (Boolean), metadataRetrieved (Boolean), 
+    # dataType String (Read Only): The type of the element (what this returns is described in the documentation for each type of described object)
+    
+
+    # These properties are available for a closest facility layer describe object
+    # The properties common to all the network analyst solvers such as impedance can be determined by directly describing the network analysis layer and are listed here:
+    #
+    # impedance String (Read Only): The network cost attribute used as the impedance during the analysis.
+    # accumulators String (Read Only): A semicolon-separated list of network cost attributes that are accumulated as part of the analysis.
+    # restrictions String (Read Only): A semicolon-separated list of restriction attributes that are applied for the analysis.
+    # ignoreInvalidLocations Boolean (Read Only): Indicates the way in which the solver considers invalid network locations within the Network Analyst classes.
+    #                                    A value of True indicates that the invalid locations are ignored by the solver. False indicates that the invalid locations are not ignored by the solver.
+    # uTurns String (Read Only): Indicates how the U-turns at junctions, which could occur during network traversal between stops, are being handled by the solver:
+    #                    ALLOW_UTURNS
+    #                    NO_UTURNS
+    #                    ALLOW_DEAD_ENDS_ONLY
+    #                    ALLOW_DEAD_ENDS_AND_INTERSECTIONS_ONLY
+    # useHierarchy String (Read Only): Indicates if the Network Analyst Layer is using Hierarchy: USE_HIERARCHY, NO_HIERARCHY
+    # hierarchyAttribute String (Read Only): The name of the hierarchy attribute.
+    # hierarchyLevelCount Integer (Read Only): The number of hierarchy ranges used to define the hierarchy attribute. The maximum value is 3.
+    # maxValueForHierarchyX Integer (Read Only): A given hierarchy attribute can have values that define the hierarchy ranges. The maximum values for each range can be obtained from maxValueForHierarchyX property, where X indicates the hierarchy level.
+    # locatorCount Integer (Read Only): The total number of classes that are used to search through for determining a network location. 
+    # locators Network Analyst Locator object (Read Only): This object can be used to obtain name, snap type, and the search query information for the classes that are used for finding network locations.
+    # findClosest String (Read Only): Indicates how the network source features are searched when locating network analysis objects: MATCH_TO_CLOSEST, PRIORITY
+    # searchTolerance String (Read Only): A space-separated string indicating the search tolerance and the units used when finding the network locations.
+    # excludeRestrictedElements String (Read Only): Indicates if the network analysis objects can be located only on traversable portions of network sources: INCLUDE, EXCLUDE
+    # children List (Read Only): Returns a Python List of describe objects that reference individual network analysis classes (such as stops and routes) as layers.  ( cannot be used with the network analysis layer stored on disk as a layer file.)
+    # parameterCount Integer (Read Only): The total number of attribute parameters defined for all the network attributes of the underlying network dataset used by the Network Analyst layer.
+    
+    # For properties specific to a particular solver, they need to be obtained via the solverPoperties object
+
+    # solverProperties Network Analyst Solver object (Read Only) This object can be used to determine the solver-specific properties in a Network Analyst layer.
+    # May be one of the following Describe objects: Route Solver Properties, Service Area Solver Properties, Closest Facility Solver Properties, OD Cost Matrix Solver Properties, Locataion Allocation Solver Properties
+    # in our case solverProperties should be returning a Closest Facility Solver Properties Describe object.
+    cfSolverProps = closest_facility_layer_desc.solverProperties
+
+    # Closest Facility Solver Properties Describe object has these properties:
+    # cfRoutesShape String (Read Only): The shape type for the route features that are output by the solver:
+    #                                   TRUE_LINES_WITHOUT_MEASURES
+    #                                   TRUE_LINES_WITH_MEASURES
+    #                                   NO_LINES
+    #                                   STRAIGHT_LINES
+    # defaultCutoff Double (Read Only): The default impedance value at which to stop searching for facilities for a given incident. If no cutoff value is specified in the network analysis layer, the property returns an empty string.
+    # defaultTargetFacilityCount Integer (Read Only): The default number of closest facilities to find per incident.
+    # timeOfDay String String (Read Only): Indicates the time and date at which the routes begin or end. The interpretation of this value depends on whether timeOfDayUsage property is set to START_TIME or END_TIME.
+    # timeOfDayUsage String (Read Only): Indicates whether the value of the timeOfDay property represents the arrival or departure times for the routes: START_TIME, END_TIME, NOT_USED
+    # timeZoneUsage String (Read Only): The direction of travel between facilities and incidents: TRAVEL_TO, TRAVEL_FROM
+    # travelDirection String (Read Only): The direction of travel between facilities and incidents: TRAVEL_TO, TRAVEL_FROM
+
+    # parameters Network Attribute Parameter object (Read Only): This object can be used to determine the attribute parameters used for the network analysis.
+    cfNetworkAttributeParams = closest_facility_layer_desc.parameters
+
+    # network property Network Dataset object (Read Only): This object can be used to get all the properties, such as catalogPath, of the underlying network dataset used by the analysis layer.
+    # https://pro.arcgis.com/en/pro-app/arcpy/functions/network-dataset-properties.htm
+    cfNetworkDS = closest_facility_layer_desc.network
+
+    # catalogPath String (Read Only): The path of the network dataset.
+    networkDSCatalogPath = cfNetworkDS.catalogPath
+
+```
