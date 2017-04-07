@@ -128,7 +128,31 @@ docopt
 At top of file (below shebang) the doc string starts with 3 double quotes and ends with 3 double quotes and can span multiple lines.
 Can follow Google's example here: <http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html>
 
-## datetime
+```python
+#!/user/bin/env python3
+"""Does something very useful.
+
+Usage:
+    
+    python3 mypythonscript.py <arg1namedesc> <arg2namedesc>
+"""
+
+def myfunction(arg1, arg2)
+    """"Computes something useful.
+
+    Args:
+        arg1: The first thing needed to compute 
+              something useful.
+        arg2: The second thing needed to compute 
+              something useful.
+
+    Returns:
+        Something useful derived from the arguments.
+    """
+
+```
+
+### datetime
 Issue converting back to datetime from a string that is ISO format like from datetime.isoformat()
 when using the built-in python conversion functions to convert from string to datetime using formats.  The following shows a common way of dealing with this with the datetutil package.  Beware that it may not be perfect for all possible ISO date-time strings.  Research it and test it if you depend on it.  Time zones are tricky.
 ```
