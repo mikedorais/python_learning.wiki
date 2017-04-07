@@ -126,7 +126,10 @@ docopt
 
 #### module doc string
 At top of file (below shebang) the doc string starts with 3 double quotes and ends with 3 double quotes and can span multiple lines.
-Can follow Google's example here: <http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html>
+Can follow Google's Style guide: 
+* [Example Google Style Python Docstrings](<http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html>)
+* [Google Python Comments Style Guide](https://google.github.io/styleguide/pyguide.html?showone=Comments#Comments) from [Google Python Style Guide](<https://google.github.io/styleguide/pyguide.html>)
+
 
 ```python
 #!/user/bin/env python3
