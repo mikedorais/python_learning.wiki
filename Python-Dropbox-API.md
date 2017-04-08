@@ -25,3 +25,4 @@ for entry in dbx.files_list_folder('').entries:
 text = 'Hello, World!' # For example just set a string and encode it as bytes
 dbx.files_upload(text.encode('utf-8'), '/hello/hello_world.txt')
 ```
+To upload a file larger than 150 MB. Instead, create an upload session with :meth:`files_upload_session_start`.
