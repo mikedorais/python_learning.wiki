@@ -3,6 +3,8 @@ Notes on what I've learned about the [Python Dropbox API](https://www.dropbox.co
 
 [Complete Documentation](http://dropbox-sdk-python.readthedocs.io/en/latest/)
 
+May want to look at this example application: [Backup and Restore](https://github.com/dropbox/dropbox-sdk-python/tree/master/example/back-up-and-restore)
+
 ## Installing and importing the api
 ```
 pip3 install dropbox
