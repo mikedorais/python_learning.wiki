@@ -76,16 +76,10 @@ import dropbox
 
 # TODO: Use with, exception handling, del
 #       To ensure cleanup of resources?
-#       For now just using del at the end in case it is necessary.
-
-
-# TODO: Chek for success
 
 KILOBYTE = 1024
 MEGABYTE = KILOBYTE * KILOBYTE
 CHUNK_SIZE = 150 * MEGABYTE
-CHUNK_SIZE = MEGABYTE
-CHUNK_SIZE = int(MEGABYTE / 2)
 
 
 def upload_next_chunk(dbx, file_to_upload, commit_info, session_cursor):
@@ -108,11 +102,14 @@ def upload_next_chunk(dbx, file_to_upload, commit_info, session_cursor):
         if file_chunk_len < CHUNK_SIZE:
             dbx.files_upload(file_chunk, commit_info.path, client_modified=commit_info.client_modified)
         else:
+            # TODO: Check for success
             session_start_result = dbx.files_upload_session_start(file_chunk)
             session_cursor.session_id = session_start_result.session_id
     elif file_chunk_len < CHUNK_SIZE:
+        # TODO: Check for success
         dbx.files_upload_session_finish(file_chunk, session_cursor, commit_info)
     else:
+        # TODO: Check for success
         dbx.files_upload_session_append_v2(file_chunk, session_cursor)
     session_cursor.offset = file_to_upload.tell()
     return file_chunk_len == CHUNK_SIZE
@@ -126,6 +123,7 @@ def upload_file(dbx, src_base_path, dest_base_path, file_relative_path):
         # TODO: throw exception? log? return an indicator?
         print("file '{}' does not exist!".format(src_file_path))
 
+    # TODO: Deal with zone offset/UTC - Not coming out quite right this way
     file_mtimestamp = os.path.getmtime(src_file_path)
     file_client_modified = datetime.datetime.fromtimestamp(file_mtimestamp)
     # Destinatoin TODO: Need to figure out mode and autorename parameter
