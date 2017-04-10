@@ -67,7 +67,7 @@ with open(file_path, mode='rb') as file_to_upload:
 
 dbx.files_upload_session_finish(b"", session_cursor, commit_info)
 ```
-# Smart Uploading of File of Any Size
+## Smart Uploading of File of Any Size
 
 ```python
 import os
