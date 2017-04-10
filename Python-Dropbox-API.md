@@ -82,7 +82,7 @@ CHUNK_SIZE = 150 * MEGABYTE
 
 
 def upload_next_chunk(dbx, file_to_upload, commit_info, session_cursor):
-    """ Upload the first, next andlast chunk of a file to Dropbox account
+    """ Upload the first, next and, last chunk of a file to Dropbox account
 
     Args:
         dbx (dropbox.Dropbox): Initialized Dropbox account
