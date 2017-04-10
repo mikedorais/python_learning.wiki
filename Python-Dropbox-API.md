@@ -67,4 +67,71 @@ with open(file_path, mode='rb') as file_to_upload:
 
 dbx.files_upload_session_finish(b"", session_cursor, commit_info)
 ```
+# Smart Uploading of File of Any Size
 
+```python
+import os
+
+import dropbox
+
+# TODO: Use with, exception handling, del
+#       To ensure cleanup of resources?
+#       For now just using del at the end in case it is necessary.
+
+
+# TODO: Chek for success
+
+KILOBYTE = 1024
+MEGABYTE = KILOBYTE * KILOBYTE
+CHUNK_SIZE = 150 * MEGABYTE
+CHUNK_SIZE = MEGABYTE
+CHUNK_SIZE = int(MEGABYTE / 2)
+
+
+def upload_next_chunk(dbx, file_to_upload, commit_info, session_cursor):
+    """ Upload the first, next andlast chunk of a file to Dropbox account
+
+    Args:
+        dbx (dropbox.Dropbox): Initialized Dropbox account
+        file_to_upload (stream): Opened stream to upload, or being uploaded
+        commit_info (dropbox.files.CommitInfo): Information for how file should be committed to account
+        sesssion_cursor (dropbox.files.UploadSessionCursor): Session cursor
+            at beginning of stream writing, intialized to UploadSessionCursor()
+            first call will populate it appropriately for subsequent calls.
+
+    Returns: True if there is more to read and upload, False otherwise
+    """
+    file_chunk = file_to_upload.read(CHUNK_SIZE)
+    file_chunk_len = len(file_chunk)
+    if not hasattr(session_cursor, 'session_id'):
+        # First chunk read.  Either upload if less then CHUNK_SIZE or start session
+        if file_chunk_len < CHUNK_SIZE:
+            dbx.files_upload(file_chunk, commit_info.path, client_modified=commit_info.client_modified)
+        else:
+            session_start_result = dbx.files_upload_session_start(file_chunk)
+            session_cursor.session_id = session_start_result.session_id
+    elif file_chunk_len < CHUNK_SIZE:
+        dbx.files_upload_session_finish(file_chunk, session_cursor, commit_info)
+    else:
+        dbx.files_upload_session_append_v2(file_chunk, session_cursor)
+    session_cursor.offset = file_to_upload.tell()
+    return file_chunk_len == CHUNK_SIZE
+
+
+def upload_file(dbx, src_base_path, dest_base_path, file_relative_path):
+    src_file_path = os.path.join(src_base_path, file_relative_path)
+    dest_file_path = os.path.join(dest_base_path, file_relative_path)
+
+    if not os.path.exists(src_file_path):
+        # TODO: throw exception? log? return an indicator?
+        print("file '{}' does not exist!".format(src_file_path))
+
+    file_mtimestamp = os.path.getmtime(src_file_path)
+    file_client_modified = datetime.datetime.fromtimestamp(file_mtimestamp)
+    # Destinatoin TODO: Need to figure out mode and autorename parameter
+    commit_info = dropbox.files.CommitInfo(path=dest_file_path, client_modified=file_client_modified)
+    session_cursor = dropbox.files.UploadSessionCursor()
+    with open(src_file_path, mode='rb') as file_to_upload:
+        while upload_next_chunk(dbx, file_to_upload, commit_info, session_cursor):
+            pass
+```
