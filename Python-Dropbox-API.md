@@ -38,7 +38,6 @@ See: <https://www.dropboxforum.com/t5/API-support/python-upload-big-file-example
 ```python
 # TODO: Use with, exception handling, del
 #       To ensure cleanup of resources?
-#       For now just using del at the end in case it is necessary.
 
 dbx = dropbox.Dropbox('YOUR_ACCESS_TOKEN')
 # TODO: Check for success
