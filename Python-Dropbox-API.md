@@ -82,8 +82,9 @@ import dropbox
 KILOBYTE = 1024
 MEGABYTE = KILOBYTE * KILOBYTE
 CHUNK_SIZE = 150 * MEGABYTE
-CHUNK_SIZE = MEGABYTE
-CHUNK_SIZE = int(MEGABYTE / 2)
+# Try shorter sizes to test logic of multiple chunks on smaller files.
+# CHUNK_SIZE = MEGABYTE
+# CHUNK_SIZE = int(MEGABYTE / 2)
 
 
 def upload_next_chunk(dbx, file_to_upload, commit_info, session_cursor):
