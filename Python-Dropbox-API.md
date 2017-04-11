@@ -69,16 +69,21 @@ dbx.files_upload_session_finish(b"", session_cursor, commit_info)
 ## Smart Uploading of File of Any Size
 
 ```python
+import sys
 import os
+import datetime
 
 import dropbox
 
 # TODO: Use with, exception handling, del
 #       To ensure cleanup of resources?
 
+
 KILOBYTE = 1024
 MEGABYTE = KILOBYTE * KILOBYTE
 CHUNK_SIZE = 150 * MEGABYTE
+CHUNK_SIZE = MEGABYTE
+CHUNK_SIZE = int(MEGABYTE / 2)
 
 
 def upload_next_chunk(dbx, file_to_upload, commit_info, session_cursor):
@@ -122,13 +127,15 @@ def upload_file(dbx, src_base_path, dest_base_path, file_relative_path):
         # TODO: throw exception? log? return an indicator?
         print("file '{}' does not exist!".format(src_file_path))
 
-    # TODO: Deal with zone offset/UTC - Not coming out quite right this way
     file_mtimestamp = os.path.getmtime(src_file_path)
-    file_client_modified = datetime.datetime.fromtimestamp(file_mtimestamp)
+    # be sure and get time zone aware time in UTC time so that it saves with correct time
+    # it is being saved who-knows-where in the world.
+    file_client_modified = datetime.datetime.fromtimestamp(file_mtimestamp, datetime.timezone.utc)
     # Destinatoin TODO: Need to figure out mode and autorename parameter
     commit_info = dropbox.files.CommitInfo(path=dest_file_path, client_modified=file_client_modified)
     session_cursor = dropbox.files.UploadSessionCursor()
     with open(src_file_path, mode='rb') as file_to_upload:
         while upload_next_chunk(dbx, file_to_upload, commit_info, session_cursor):
             pass
+
 ```
