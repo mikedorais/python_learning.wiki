@@ -5,6 +5,12 @@ Notes on what I've learned about the [Python Dropbox API](https://www.dropbox.co
 
 See: [Dropbox Developer Blog](https://blogs.dropbox.com/developers/)
 
+Note that if you create a temporary access code to use during development of the app, it is supposed to be kept secret.  If you think you may have accidentally leaked it out or just want to be safe.  You can revoke the token as follows:
+```python
+dbx = dropbox.Dropbox('access token')
+dbx. auth_token_revoke()
+```
+
 May want to look at this example application: [Backup and Restore](https://github.com/dropbox/dropbox-sdk-python/tree/master/example/back-up-and-restore)
 
 ## Installing and importing the api
