@@ -140,3 +140,5 @@ def upload_file(dbx, src_base_path, dest_base_path, file_relative_path):
             pass
 
 ```
+
+[Github project to upload files and folders](https://github.com/mikedorais/dropbox_files_upload-py/blob/master/upload_files.py)
