@@ -82,7 +82,31 @@ a *= b
 12 // 7 # => 2 integer division`
 
 response = input() # returns the input from the user via <stdin>
+
+# tuple unpacking can be done in for loop
+>>> t = [('one, 'two', 'three'), (1, 2, 3), ("a", "b", "C")]
+>>> for first, second, third in t:
+   do_something(first, second, third)
+
+# unique identifier
+>>> id(x)
+>>> x is b # x refers to the same object as b
+
+# list slice
+>>> x = [32, 42, 52, 92, 102]
+>>> x[:2]
+[32, 42]
+>>> x[1:]
+[42, 52, 92, 102]
+>>> x[2:4]
+[52, 92]
+>>> x[:] # shallow copy of list
+
+
+
 ```
+
+
 
 ## Modules
 
